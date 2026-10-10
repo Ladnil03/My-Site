@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useScrollReveal } from '../hooks/useScrollReveal';
 import nilPhoto from '../assets/nil.jpg';
 import childhood from '../assets/childhood.jpg';
 import mom from '../assets/mom.jpg';
@@ -15,611 +16,549 @@ import rohirat from '../assets/ROHIRAT.jpeg';
 import t20wc from '../assets/t20wc.jpeg';
 
 export const About = () => {
-    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  useScrollReveal();
 
-    useEffect(() => {
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+  const [typedText, setTypedText] = useState('');
+  const fullText = 'AI & Backend Engineer • Storyteller • Lifelong Learner';
 
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('animate-in');
-                } else {
-                    entry.target.classList.remove('animate-in');
-                }
-            });
-        }, observerOptions);
+  useEffect(() => {
+    let index = 0;
+    const timer = setInterval(() => {
+      if (index < fullText.length) {
+        setTypedText(fullText.slice(0, index + 1));
+        index++;
+      } else {
+        clearInterval(timer);
+      }
+    }, 60);
+    return () => clearInterval(timer);
+  }, [fullText]);
 
-        const elements = document.querySelectorAll('.scroll-animate');
-        elements.forEach((el) => observer.observe(el));
+  return (
+    <div className="overflow-x-hidden py-10 px-6 md:px-12 lg:px-20">
+      <div className="max-w-7xl mx-auto">
+        {/* ─── PAGE HEADER ─── */}
+        <div className="mb-16">
+          <div className="flex items-center gap-2 mb-3">
+            <span className="section-number">SCRAPBOOK // 01</span>
+            <span className="brutal-label bg-[var(--yellow)]">PERSONAL STORY</span>
+          </div>
 
-        return () => {
-            elements.forEach((el) => observer.unobserve(el));
-        };
-    }, []);
+          <h1 className="font-display text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-4">
+            THE STORY BEHIND
+            <br />
+            <span className="relative inline-block">
+              THE CODE
+              <span className="absolute -bottom-2 left-0 w-full h-3 bg-[var(--coral)] -z-10" />
+            </span>
+          </h1>
 
-    const [typedText, setTypedText] = useState('');
-    const fullText = "Passionate AIML Engineer & Creative Designer";
+          <div className="inline-block brutal-border-2 px-3 py-1.5 bg-[var(--background)] mb-4">
+            <span className="font-mono text-xs sm:text-sm font-bold text-[var(--coral)]">
+              &gt; {typedText}
+              <span className="animate-pulse">_</span>
+            </span>
+          </div>
 
-    useEffect(() => {
-        let index = 0;
-        const timer = setInterval(() => {
-            if (index < fullText.length) {
-                setTypedText(fullText.slice(0, index + 1));
-                index++;
-            } else {
-                clearInterval(timer);
-            }
-        }, 100);
-        return () => clearInterval(timer);
-    }, []);
-
-    return (
-        <div className="min-h-screen w-screen bg-gradient-to-br from-black via-gray-950 to-black text-white relative overflow-hidden">
-            <style jsx>{`
-                @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&display=swap');
-                * {
-                    font-family: 'Playfair Display', 'Hoefler Text', 'Times New Roman', serif;
-                }
-                .scroll-animate {
-                    opacity: 0;
-                    transform: translateY(50px);
-                    transition: all 0.8s ease-out;
-                }
-                .animate-in {
-                    opacity: 1 !important;
-                    transform: translateY(0) !important;
-                }
-                .polaroid {
-                    background: linear-gradient(145deg, #f8f9fa, #e9ecef);
-                    padding: 15px 15px 60px 15px;
-                    box-shadow: 0 10px 30px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
-                    position: relative;
-                }
-                .polaroid::after {
-                    content: attr(data-caption);
-                    position: absolute;
-                    bottom: 15px;
-                    left: 15px;
-                    right: 15px;
-                    text-align: center;
-                    color: #333;
-                    font-size: 14px;
-                    font-weight: 500;
-                }
-                .red-pin::before {
-                    content: '';
-                    position: absolute;
-                    top: -12px;
-                    left: 50%;
-                    transform: translateX(-50%);
-                    width: 20px;
-                    height: 20px;
-                    background: radial-gradient(circle, #dc2626, #991b1b);
-                    border-radius: 50%;
-                    box-shadow: 0 4px 12px rgba(220, 38, 38, 0.4);
-                    z-index: 10;
-                }
-                .black-clip::before {
-                    content: '';
-                    position: absolute;
-                    top: -8px;
-                    right: 10px;
-                    width: 30px;
-                    height: 15px;
-                    background: linear-gradient(145deg, #1f2937, #111827);
-                    border-radius: 2px;
-                    box-shadow: 0 2px 8px rgba(0,0,0,0.5);
-                    z-index: 10;
-                }
-                .blue-pin::before {
-                    content: '';
-                    position: absolute;
-                    top: -10px;
-                    right: 20px;
-                    width: 16px;
-                    height: 16px;
-                    background: radial-gradient(circle, #2563eb, #1d4ed8);
-                    border-radius: 50%;
-                    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.4);
-                    z-index: 10;
-                }
-                .typewriter {
-                    border-right: 2px solid #10b981;
-                    animation: blink 1s infinite;
-                }
-                @keyframes blink {
-                    0%, 50% { border-color: #10b981; }
-                    51%, 100% { border-color: transparent; }
-                }
-                .story-card {
-                    background: linear-gradient(135deg, rgba(17, 24, 39, 0.8), rgba(31, 41, 55, 0.6));
-                    backdrop-filter: blur(20px);
-                    border: 1px solid rgba(75, 85, 99, 0.3);
-                    transition: all 0.4s ease;
-                }
-                .story-card:hover {
-                    transform: translateY(-5px);
-                    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-                    border-color: rgba(16, 185, 129, 0.4);
-                }
-            `}</style>
-
-            {/* Background Elements */}
-            <div className="absolute inset-0 overflow-hidden">
-                <div className="absolute -top-40 -right-40 w-80 h-80 bg-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-blue-600/20 rounded-full blur-3xl animate-pulse"></div>
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-emerald-600/10 rounded-full blur-3xl animate-pulse"></div>
-            </div>
-
-            {/* Nav bar */}
-            <nav className="relative z-10 flex justify-between items-center p-4 sm:p-6 backdrop-blur-sm bg-white/5 border-b border-white/10">
-                <div className="ml-4 hover:scale-110 transition-all duration-300 hover:drop-shadow-lg cursor-pointer">
-                    <span className="text-2xl sm:text-3xl lg:text-4xl font-black bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 bg-clip-text text-transparent relative">
-                        N<span className="text-white/20 mx-0"></span>L
-                    </span>
-                </div>
-                <div className="hidden sm:flex space-x-4 lg:space-x-8 mr-4">
-                    <Link to="/" className="relative group text-gray-400 hover:text-gray-200 transition-all duration-300 text-sm lg:text-base">
-                        <span className="relative z-10">Home</span>
-                        <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-gray-400 to-stone-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-                    </Link>
-                    <Link to="/projects" className="relative group text-gray-400 hover:text-gray-200 transition-all duration-300 text-sm lg:text-base">
-                        <span className="relative z-10">Projects</span>
-                        <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-stone-400 to-zinc-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-                    </Link>
-                    <Link to="/contact" className="relative group text-gray-400 hover:text-gray-200 transition-all duration-300 text-sm lg:text-base">
-                        <span className="relative z-10">Contact</span>
-                        <span className="absolute inset-x-0 -bottom-1 h-0.5 bg-gradient-to-r from-zinc-400 to-gray-400 transform scale-x-0 group-hover:scale-x-100 transition-transform duration-300"></span>
-                    </Link>
-                </div>
-                {/* Mobile menu button */}
-                <button 
-                    className="sm:hidden p-2 text-gray-400 hover:text-gray-200"
-                    onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                >
-                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-                    </svg>
-                </button>
-            </nav>
-
-            {/* Mobile Sidebar */}
-            {isMobileMenuOpen && (
-                <div className="sm:hidden fixed inset-0 z-50">
-                    <div className="absolute inset-0 bg-black/50" onClick={() => setIsMobileMenuOpen(false)}></div>
-                    <div className="absolute right-0 top-0 h-full w-64 bg-gray-900/95 backdrop-blur-sm border-l border-white/10 transform transition-transform duration-300">
-                        <div className="p-6 space-y-6">
-                            <Link 
-                                to="/" 
-                                className="block text-gray-300 hover:text-white transition-colors duration-300 py-3 text-lg"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                                Home
-                            </Link>
-                            <Link 
-                                to="/projects" 
-                                className="block text-gray-300 hover:text-white transition-colors duration-300 py-3 text-lg"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                                Projects
-                            </Link>
-                            <Link 
-                                to="/contact" 
-                                className="block text-gray-300 hover:text-white transition-colors duration-300 py-3 text-lg"
-                                onClick={() => setIsMobileMenuOpen(false)}
-                            >
-                                Contact
-                            </Link>
-                        </div>
-                    </div>
-                </div>
-            )}
-
-            <div className="relative z-10 container mx-auto px-4 py-16">
-                {/* Header */}
-                <div className="text-center mb-16">
-                    <h1 className="scroll-animate text-4xl sm:text-5xl lg:text-6xl font-black mb-6 bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
-                        About Me
-                    </h1>
-                    <p className="scroll-animate text-lg sm:text-xl text-gray-300 max-w-2xl mx-auto">
-                        Discover my journey, passions, and the moments that inspire my creativity
-                    </p>
-                </div>
-
-                {/* Section 1: About Myself */}
-                <section className="scroll-animate mb-20">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-emerald-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
-                            🚀 About Myself
-                        </h2>
-                        <p className="text-xl text-emerald-400 typewriter font-medium">
-                            {typedText}
-                        </p>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                        {/* Profile Photo */}
-                        <div className="relative mx-auto">
-                            <div className="relative red-pin w-fit transform rotate-3 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="Nil Lad - AIML Engineer">
-                                    <div className="w-80 h-80 overflow-hidden">
-                                        <img
-                                            src={nilPhoto}
-                                            alt="Nil Lad"
-                                            className="w-full h-full object-cover"
-                                        />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* About Content */}
-                        <div className="space-y-6">
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-amber-400 to-orange-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-amber-400">My Journey</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    Hello! I'm <span className="text-emerald-400 font-semibold">Nil Lad</span>, and I come from <span className="text-cyan-400 font-semibold">Rumla</span>, a small village that has shaped my <span className="text-blue-400 font-semibold">values and determination</span>. 
-                                    I am currently in the <span className="text-purple-400 font-semibold">third semester</span> of my undergraduate studies in <span className="text-emerald-400 font-semibold">Artificial Intelligence and Machine Learning (AIML)</span>.
-                                </p>
-                                <p className="text-gray-300 leading-relaxed mt-3">
-                                    I have always been passionate about <span className="text-orange-400 font-semibold">cricket</span>, and although I could not fully pursue it as a career, the <span className="text-red-400 font-semibold">love for the game</span> continues to inspire me. 
-                                    Alongside this, I enjoy <span className="text-green-400 font-semibold">photography</span>, capturing the beauty of moments and the world around me.
-                                </p>
-                                <p className="text-gray-300 leading-relaxed mt-3">
-                                    A major turning point in my life was <span className="text-pink-400 font-semibold">moving away from home to live in a hostel</span>, an experience that taught me <span className="text-cyan-400 font-semibold">independence, adaptability, and discipline</span>. 
-                                    Today, I am focused on <span className="text-emerald-400 font-semibold">strengthening my knowledge in AIML</span> while continuing to nurture my passions.
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-emerald-400">What Drives Me</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    What drives me is the passion to <span className="text-emerald-400 font-semibold">grow beyond limitations</span> and embrace every opportunity to learn. 
-                                    Though I couldn't fully pursue my dream of becoming a <span className="text-orange-400 font-semibold">cricketer</span>, the <span className="text-red-400 font-semibold">spirit of the game</span> still inspires me to stay determined.
-                                </p>
-                                <p className="text-gray-300 leading-relaxed mt-3">
-                                    <span className="text-green-400 font-semibold">Photography</span> fuels my creativity by helping me see <span className="text-cyan-400 font-semibold">beauty in everyday moments</span>, while my journey away from home has taught me <span className="text-pink-400 font-semibold">resilience and independence</span>.
-                                </p>
-                                <p className="text-gray-300 leading-relaxed mt-3">
-                                    Today, my focus on <span className="text-purple-400 font-semibold">Artificial Intelligence and Machine Learning</span> motivates me to keep <span className="text-blue-400 font-semibold">learning, adapting, and building a future</span> that blends my passions with my profession.
-                                </p>
-                            </div>
-
-
-
-                        </div>
-                    </div>
-                </section>
-
-                {/* Section 2: My Family */}
-                <section className="scroll-animate mb-20">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-pink-400 via-rose-500 to-red-600 bg-clip-text text-transparent">
-                            👨‍👩‍👧‍👦 My Family
-                        </h2>
-                        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-                            The foundation of my strength, love, and inspiration
-                        </p>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-12 items-start max-w-6xl mx-auto">
-                        {/* Family Photo Gallery */}
-                        <div className="grid grid-cols-2 gap-6">
-                            {/* Family Portrait */}
-                            <div className="relative red-pin col-span-2 transform rotate-2 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="The Lad Family">
-                                    <div className="aspect-video overflow-hidden">
-                                        <img src={lad_family} alt="The Lad Family" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Parents Photo */}
-                            <div className="relative black-clip transform -rotate-4 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="My Parents">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={momdada} alt="My Parents" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Siblings/Extended Family */}
-                            <div className="relative blue-pin transform rotate-3 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="With Mom">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={mom} alt="With Mom" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* Family Gathering */}
-                            <div className="relative red-pin col-span-2 transform -rotate-1 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="Childhood Memories">
-                                    <div className="aspect-video overflow-hidden">
-                                        <img src={childhood} alt="Childhood Memories" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Family Content */}
-                        <div className="space-y-6">
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-pink-400 to-rose-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-pink-400">My Foundation</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    Family is everything to me. They are my <span className="text-rose-400 font-semibold">source of strength, motivation, and unconditional love</span>.
-                                    Every achievement in my life is a reflection of the <span className="text-pink-400 font-semibold">values and support</span> they've given me throughout my journey.
-                                </p>
-                                <p className="text-gray-300 leading-relaxed mt-3">
-                                    From <span className="text-rose-400 font-semibold">growing up surrounded by family love</span> to eventually <span className="text-red-400 font-semibold">leaving home to pursue my dreams</span>, 
-                                    they have been my constant support system. Even when I'm away, their <span className="text-pink-400 font-semibold">blessings and encouragement</span> guide me every step of the way.
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-rose-400 to-red-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-rose-400">Family Values</h3>
-                                </div>
-                                <div className="grid grid-cols-2 gap-3">
-                                    {[
-                                        { value: 'Unconditional Love', icon: '❤️' },
-                                        { value: 'Mutual Support', icon: '🤗' },
-                                        { value: 'Shared Dreams', icon: '✨' },
-                                        { value: 'Strong Bond', icon: '🔗' }
-                                    ].map((item, index) => (
-                                        <div key={index} className="flex items-center p-3 bg-gradient-to-r from-pink-600/20 to-rose-600/20 rounded-lg border border-pink-500/20">
-                                            <span className="text-2xl mr-3">{item.icon}</span>
-                                            <span className="text-sm font-medium text-gray-300">{item.value}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-red-400 to-pink-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-red-400">What They Mean to Me</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    My family has shaped who I am today. Their <span className="text-pink-400 font-semibold">belief in my dreams</span> gave me the confidence to pursue AIML engineering.
-                                    They celebrate my successes and support me through challenges, making every milestone more meaningful.
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-purple-400 to-pink-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-purple-400">Family Traditions</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    We cherish our <span className="text-rose-400 font-semibold">family gatherings, festivals, and simple moments</span> together.
-                                    Whether it's sharing meals, celebrating achievements, or just spending quality time, these moments create the memories I treasure most.
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6 bg-gradient-to-r from-pink-900/20 to-rose-900/20 border border-pink-500/20">
-                                <div className="text-center">
-                                    <div className="text-3xl mb-3">💕</div>
-                                    <blockquote className="text-lg italic text-pink-200 mb-3">
-                                        "Family is not just an important thing, it's everything. They are my anchor in this journey of life."
-                                    </blockquote>
-                                    <cite className="text-pink-400 font-semibold">- My Heart</cite>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Section 3: Photography Passion */}
-                <section className="scroll-animate mb-20">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-green-400 via-emerald-500 to-teal-600 bg-clip-text text-transparent">
-                            📸 Photography & Nature
-                        </h2>
-                        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-                            Capturing moments that inspire creativity and bring fresh perspectives to my work
-                        </p>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-12 items-start max-w-7xl mx-auto">
-                        {/* Photography Content */}
-                        <div className="space-y-6">
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-green-400 to-emerald-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-emerald-400">Through My Lens</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    Photography is more than a hobby for me—it's a way to connect with nature and find inspiration.
-                                    Every shot tells a story, and every landscape teaches me something new about <span className="text-green-400 font-semibold">beauty, patience, and perspective</span>.
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-teal-400 to-cyan-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-teal-400">Favorite Subjects</h3>
-                                </div>
-                                <div className="flex flex-wrap gap-3">
-                                    {['Mountain Landscapes', 'Ocean Sunsets', 'Forest Trails', 'Wildlife', 'Starry Nights', 'Golden Hour'].map((subject) => (
-                                        <span key={subject} className="px-3 py-2 bg-gradient-to-r from-green-600/30 to-emerald-600/30 rounded-full text-sm border border-green-500/30 hover:border-green-400/50 transition-colors duration-300">
-                                            {subject}
-                                        </span>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-emerald-400 to-green-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-emerald-400">Creative Impact</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    I love taking pictures of nature, and whenever I see a <span className="text-cyan-400 font-semibold">beautiful view</span>, I always capture it.
-                                    I collect precious <span className="text-green-400 font-semibold">memories through photography</span>, preserving moments that touch my heart and soul.
-                                </p>
-                            </div>
-                        </div>
-
-                        {/* Photo Gallery */}
-                        <div className="grid grid-cols-2 gap-6">
-                            <div className="relative black-clip transform -rotate-6 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="Mountain Vista">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={mountain} alt="Mountain Vista" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative blue-pin transform rotate-4 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="River Flow">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={river} alt="River Flow" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative red-pin transform -rotate-3 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="Bridge View">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={bridge} alt="Bridge View" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative blue-pin transform rotate-2 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="Starry Night">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={night} alt="Starry Night" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Section 3: Cricket Passion */}
-                <section className="scroll-animate mb-20">
-                    <div className="text-center mb-12">
-                        <h2 className="text-3xl sm:text-4xl font-bold mb-4 bg-gradient-to-r from-orange-400 via-red-500 to-pink-600 bg-clip-text text-transparent">
-                            🏏 Cricket - My Favorite Sport
-                        </h2>
-                        <p className="text-lg text-gray-300 max-w-2xl mx-auto">
-                            The gentleman's game that teaches strategy, patience, and teamwork
-                        </p>
-                    </div>
-
-                    <div className="grid lg:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
-                        {/* Cricket Photo Gallery */}
-                        <div className="grid grid-cols-2 gap-6">
-                            <div className="relative red-pin col-span-2 transform -rotate-2 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="T20 Trohpy">
-                                    <div className="aspect-video overflow-hidden bg-gradient-to-br from-orange-100 to-red-100">
-                                        <img src={t20wc} alt="T20 World Cup" className="w-full h-full object-cover object-center" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative black-clip transform rotate-3 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="MahiRat">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={mahirat} alt="Mahi & Virat" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative blue-pin transform -rotate-4 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="RO-KO">
-                                    <div className="aspect-square overflow-hidden">
-                                        <img src={rohirat} alt="Rohit & Virat" className="w-full h-full object-cover" />
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div className="relative red-pin col-span-2 transform rotate-1 hover:rotate-0 transition-all duration-500 hover:scale-105">
-                                <div className="polaroid" data-caption="Finally after 18 years">
-                                    <div className="aspect-video overflow-hidden bg-gradient-to-br from-red-100 to-orange-100">
-                                        <img src={rcb} alt="RCB Team" className="w-full h-full object-cover object-center" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Cricket Content */}
-                        <div className="space-y-6">
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-orange-400 to-red-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-orange-400">Why Cricket?</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    Cricket isn't just a sport for me—it's a <span className="text-orange-400 font-semibold">masterclass in strategy and patience</span>.
-                                    The game teaches you to think several moves ahead, adapt to changing conditions, and work as a cohesive team.
-                                </p>
-                                <p className="text-gray-300 leading-relaxed mt-3">
-                                    My favorite cricketer is <span className="text-red-400 font-semibold">Virat Kohli</span>. I learned the value of <span className="text-orange-400 font-semibold">hard work and dedication</span> from him. 
-                                    His passion for the game made me fall in love with cricket. Cricket has been my <span className="text-pink-400 font-semibold">dream</span>, and it's still alive in me—I will strive to achieve it no matter what.
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-red-400 to-pink-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-red-400">Favorite Aspects</h3>
-                                </div>
-                                <div className="grid grid-cols-2 gap-3">
-                                    {[
-                                        { aspect: 'Strategic Thinking', icon: '🧠' },
-                                        { aspect: 'Team Coordination', icon: '🤝' },
-                                        { aspect: 'Pressure Handling', icon: '💪' },
-                                        { aspect: 'Precision & Timing', icon: '🎯' }
-                                    ].map((item, index) => (
-                                        <div key={index} className="flex items-center p-3 bg-gradient-to-r from-orange-600/20 to-red-600/20 rounded-lg border border-orange-500/20">
-                                            <span className="text-2xl mr-3">{item.icon}</span>
-                                            <span className="text-sm font-medium text-gray-300">{item.aspect}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6">
-                                <div className="flex items-center mb-4">
-                                    <div className="w-3 h-3 bg-gradient-to-r from-pink-400 to-red-500 rounded-full mr-3"></div>
-                                    <h3 className="text-xl font-bold text-pink-400">Life Lessons</h3>
-                                </div>
-                                <p className="text-gray-300 leading-relaxed">
-                                    Cricket has taught me that <span className="text-red-400 font-semibold">success comes from preparation, patience, and perseverance</span>.
-                                    These principles directly apply to my coding projects—every bug fix is like taking a wicket, every successful deployment like hitting a six!
-                                </p>
-                            </div>
-
-                            <div className="story-card rounded-2xl p-6 bg-gradient-to-r from-orange-900/20 to-red-900/20 border border-orange-500/20">
-                                <div className="text-center">
-                                    <div className="text-3xl mb-3">🏆</div>
-                                    <blockquote className="text-lg italic text-orange-200 mb-3">
-                                        "Cricket is a game of glorious uncertainties, just like coding—you never know what challenge comes next!"
-                                    </blockquote>
-                                    <cite className="text-orange-400 font-semibold">- My Cricket Philosophy</cite>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-            </div>
+          <p className="font-body text-base md:text-lg max-w-2xl opacity-80 leading-relaxed">
+            Beyond pull requests and backend architectures lies the journey that shaped my values:
+            a village upbringing in Rumla, the independence of hostel life, a deep love for cricket,
+            and an eye for nature photography.
+          </p>
         </div>
-    );
+
+        {/* ─── SECTION 1: ROOTS & JOURNEY ─── */}
+        <section className="scroll-reveal mb-24 pt-8 border-t-3 border-[var(--foreground)]" style={{ borderTop: '3px solid #000' }}>
+          <div className="flex items-center gap-2 mb-8">
+            <span className="section-number">CHAPTER 01</span>
+            <span className="brutal-label bg-[var(--sky-blue)]">ORIGINS</span>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            {/* Polaroid image */}
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="polaroid-brutal -rotate-2 hover:rotate-0 transition-transform duration-300 max-w-sm w-full">
+                <div className="aspect-[4/5] overflow-hidden brutal-border-2 bg-[var(--background)]">
+                  <img
+                    src={nilPhoto}
+                    alt="Nil Lad portrait"
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="polaroid-brutal-caption">Nil Lad — CHARUSAT AIML Undergrad</div>
+                <div className="absolute -top-3 -right-3 sticker bg-[var(--yellow)]">Rumla to Hostel</div>
+              </div>
+            </div>
+
+            {/* Narrative Cards */}
+            <div className="lg:col-span-7 space-y-6">
+              <div className="brutal-card p-6 md:p-8">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="w-3 h-3 bg-[var(--coral)] border border-black inline-block" />
+                  <h3 className="font-display text-xl sm:text-2xl font-bold">
+                    Roots in Rumla & The Drive to Grow
+                  </h3>
+                </div>
+                <p className="font-body text-sm sm:text-base opacity-85 leading-relaxed mb-4">
+                  I come from <strong>Rumla</strong>, a peaceful village in Gujarat that instilled in me
+                  the grounding values of humility, respect, and quiet perseverance. Growing up there
+                  taught me that big ambitions don't need fancy beginnings—they just need relentless work.
+                </p>
+                <p className="font-body text-sm sm:text-base opacity-85 leading-relaxed">
+                  I am currently in my undergraduate studies in <strong>Artificial Intelligence and Machine Learning (AIML)</strong> at{' '}
+                  <strong>CHARUSAT University</strong>. Every semester is an opportunity to push past
+                  theoretical bounds and build systems that solve real problems.
+                </p>
+              </div>
+
+              <div className="brutal-card p-6 md:p-8 bg-[rgba(255,210,63,0.15)]">
+                <div className="flex items-center gap-2 mb-3">
+                  <span className="w-3 h-3 bg-[var(--yellow)] border border-black inline-block" />
+                  <h3 className="font-display text-xl sm:text-2xl font-bold">
+                    The Turning Point: Hostel Life & Independence
+                  </h3>
+                </div>
+                <p className="font-body text-sm sm:text-base opacity-85 leading-relaxed">
+                  Moving away from the comfort of home to live independently in a hostel was a formative
+                  milestone. It demanded real discipline: managing time, debugging life on the fly,
+                  adapting to diverse perspectives, and cultivating self-reliance. That adaptability
+                  transfers directly into how I navigate unpredictable production systems and rapid
+                  hackathon environments.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SECTION 2: FAMILY FOUNDATION ─── */}
+        <section className="scroll-reveal mb-24 pt-8 border-t-3 border-[var(--foreground)]" style={{ borderTop: '3px solid #000' }}>
+          <div className="flex items-center gap-2 mb-4">
+            <span className="section-number">CHAPTER 02</span>
+            <span className="brutal-label bg-[var(--coral)] text-white">THE ANCHOR</span>
+          </div>
+
+          <div className="max-w-2xl mb-10">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3">
+              Family: My Foundation of Strength
+            </h2>
+            <p className="font-body text-sm sm:text-base opacity-80 leading-relaxed">
+              Family is everything. Their unconditional faith and constant encouragement gave me
+              the courage to venture out, embrace challenging engineering paths, and never back down.
+            </p>
+          </div>
+
+          {/* Scrapbook Polaroid Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            {/* The Lad Family */}
+            <div className="polaroid-brutal rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={lad_family}
+                  alt="The Lad Family portrait"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">The Lad Family</div>
+              <div className="absolute -top-2.5 left-4 sticker bg-[var(--yellow)]">Core Bond</div>
+            </div>
+
+            {/* Parents */}
+            <div className="polaroid-brutal -rotate-2 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={momdada}
+                  alt="My Parents"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">My Parents</div>
+              <div className="absolute -top-2.5 right-4 sticker bg-[var(--coral)] text-white">Guiding Light</div>
+            </div>
+
+            {/* With Mom */}
+            <div className="polaroid-brutal rotate-2 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={mom}
+                  alt="With Mom"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">With Mom</div>
+              <div className="absolute -top-2.5 left-4 sticker bg-[var(--sky-blue)]">Warmth</div>
+            </div>
+
+            {/* Childhood Memories */}
+            <div className="polaroid-brutal -rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={childhood}
+                  alt="Childhood Memories"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">Childhood Memories</div>
+              <div className="absolute -top-2.5 right-4 sticker bg-[var(--yellow)]">Roots</div>
+            </div>
+          </div>
+
+          {/* Family Values Strip */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+            {[
+              { label: 'Unconditional Love', desc: 'The safe haven to return to, always', icon: '❤️' },
+              { label: 'Sacrifice & Grit', desc: 'Watching them work hard inspired my work ethic', icon: '🌱' },
+              { label: 'Shared Dreams', desc: 'Every win is dedicated to their blessings', icon: '✨' },
+              { label: 'Lifelong Anchor', desc: 'Keeping me humble through every milestone', icon: '⚓' },
+            ].map((v) => (
+              <div key={v.label} className="brutal-card p-4">
+                <span className="text-2xl mb-1 block">{v.icon}</span>
+                <h4 className="font-display text-sm font-bold mb-1">{v.label}</h4>
+                <p className="font-body text-xs opacity-70 leading-relaxed">{v.desc}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ─── SECTION 3: PHOTOGRAPHY & NATURE ─── */}
+        <section className="scroll-reveal mb-24 pt-8 border-t-3 border-[var(--foreground)]" style={{ borderTop: '3px solid #000' }}>
+          <div className="flex items-center gap-2 mb-4">
+            <span className="section-number">CHAPTER 03</span>
+            <span className="brutal-label bg-[var(--yellow)]">CREATIVE LENS</span>
+          </div>
+
+          <div className="max-w-2xl mb-10">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3">
+              Through The Lens: Nature & Perspective
+            </h2>
+            <p className="font-body text-sm sm:text-base opacity-80 leading-relaxed">
+              Photography is more than an aesthetic hobby—it is where I practice patience, composition,
+              and seeing nuance. Nature never rushes, yet everything is accomplished.
+            </p>
+          </div>
+
+          {/* Photo Gallery Polaroids */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div className="polaroid-brutal -rotate-2 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={mountain}
+                  alt="Mountain Vista photograph"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">Mountain Vista</div>
+              <div className="absolute -top-2.5 left-4 sticker bg-[var(--yellow)]">Serenity</div>
+            </div>
+
+            <div className="polaroid-brutal rotate-3 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={river}
+                  alt="River Flow photograph"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">River Flow</div>
+              <div className="absolute -top-2.5 right-4 sticker bg-[var(--sky-blue)]">Fluidity</div>
+            </div>
+
+            <div className="polaroid-brutal -rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={bridge}
+                  alt="Bridge View photograph"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">Bridge View</div>
+              <div className="absolute -top-2.5 left-4 sticker bg-[var(--coral)] text-white">Structure</div>
+            </div>
+
+            <div className="polaroid-brutal rotate-2 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={night}
+                  alt="Starry Night photograph"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">Starry Night</div>
+              <div className="absolute -top-2.5 right-4 sticker bg-[var(--yellow)]">Infinity</div>
+            </div>
+          </div>
+
+          <div className="brutal-card p-6 bg-[rgba(116,185,255,0.1)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+            <div>
+              <h4 className="font-display text-lg font-bold">Explore My Full Photography Portfolio</h4>
+              <p className="font-body text-xs sm:text-sm opacity-75">
+                A dedicated web showcase featuring high-res landscapes and visual memories.
+              </p>
+            </div>
+            <a
+              href="https://photography-portfolio-nu-opal.vercel.app"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="brutal-btn px-5 py-2.5 bg-[var(--background)] font-mono text-xs font-bold whitespace-nowrap"
+              style={{ borderRadius: 0 }}
+            >
+              Open Gallery ↗
+            </a>
+          </div>
+        </section>
+
+        {/* ─── SECTION 4: CRICKET PASSION ─── */}
+        <section className="scroll-reveal mb-24 pt-8 border-t-3 border-[var(--foreground)]" style={{ borderTop: '3px solid #000' }}>
+          <div className="flex items-center gap-2 mb-4">
+            <span className="section-number">CHAPTER 04</span>
+            <span className="brutal-label bg-[var(--coral)] text-white">THE GENTLEMAN'S GAME</span>
+          </div>
+
+          <div className="max-w-2xl mb-10">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3">
+              Cricket: Strategy, Grit & Passion
+            </h2>
+            <p className="font-body text-sm sm:text-base opacity-80 leading-relaxed">
+              Cricket was my childhood dream and remains my deepest sporting passion. It is a live
+              masterclass in game theory, composure under pressure, and collective teamwork.
+            </p>
+          </div>
+
+          {/* Cricket Polaroids Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+            <div className="polaroid-brutal -rotate-2 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={t20wc}
+                  alt="T20 World Cup Triumph"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">T20 World Cup Triumph</div>
+              <div className="absolute -top-2.5 left-4 sticker bg-[var(--yellow)]">Glory</div>
+            </div>
+
+            <div className="polaroid-brutal rotate-2 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={mahirat}
+                  alt="Mahi and Virat"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">Mahi & Virat (MahiRat)</div>
+              <div className="absolute -top-2.5 right-4 sticker bg-[var(--sky-blue)]">Iconic Duo</div>
+            </div>
+
+            <div className="polaroid-brutal -rotate-3 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={rohirat}
+                  alt="Rohit and Virat"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">Rohit & Virat (RO-KO)</div>
+              <div className="absolute -top-2.5 left-4 sticker bg-[var(--coral)] text-white">Legends</div>
+            </div>
+
+            <div className="polaroid-brutal rotate-1 hover:rotate-0 transition-transform duration-300">
+              <div className="aspect-square overflow-hidden brutal-border-2 bg-[var(--background)]">
+                <img
+                  src={rcb}
+                  alt="RCB Team celebration"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="polaroid-brutal-caption">RCB — Pure Emotion</div>
+              <div className="absolute -top-2.5 right-4 sticker bg-[var(--yellow)]">Belief</div>
+            </div>
+          </div>
+
+          {/* Cricket Lessons */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="brutal-card p-6">
+              <div className="font-mono text-xs font-bold text-[var(--coral)] mb-1">LESSON 01</div>
+              <h4 className="font-display text-lg font-bold mb-2">Virat Kohli's Mentality</h4>
+              <p className="font-body text-xs sm:text-sm opacity-80 leading-relaxed">
+                Relentless fitness, fierce focus, and intense desire to win from any match situation.
+                Whenever code fails or deadlines tighten, that same intensity keeps me locked in.
+              </p>
+            </div>
+
+            <div className="brutal-card p-6">
+              <div className="font-mono text-xs font-bold text-[var(--coral)] mb-1">LESSON 02</div>
+              <h4 className="font-display text-lg font-bold mb-2">Strategic Patience</h4>
+              <p className="font-body text-xs sm:text-sm opacity-80 leading-relaxed">
+                Test matches aren't won in an over; complex distributed systems aren't built in an hour.
+                Cricket taught me the quiet art of building partnerships ball by ball.
+              </p>
+            </div>
+
+            <div className="brutal-card p-6">
+              <div className="font-mono text-xs font-bold text-[var(--coral)] mb-1">LESSON 03</div>
+              <h4 className="font-display text-lg font-bold mb-2">Composure Under Pressure</h4>
+              <p className="font-body text-xs sm:text-sm opacity-80 leading-relaxed">
+                Handling a tense run-chase is remarkably similar to resolving a critical production incident.
+                Keep your head cool, rely on prepared fundamentals, and execute cleanly.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── SECTION 5: MILESTONE TIMELINE ─── */}
+        <section className="scroll-reveal mb-24 pt-8 border-t-3 border-[var(--foreground)]" style={{ borderTop: '3px solid #000' }}>
+          <div className="flex items-center gap-2 mb-4">
+            <span className="section-number">CHAPTER 05</span>
+            <span className="brutal-label bg-[var(--yellow)]">JOURNEY IN DATES</span>
+          </div>
+
+          <div className="max-w-2xl mb-12">
+            <h2 className="font-display text-3xl sm:text-4xl md:text-5xl font-black tracking-tight mb-3">
+              Chronology & Milestones
+            </h2>
+            <p className="font-body text-sm sm:text-base opacity-80 leading-relaxed">
+              Every stage has added a new layer of knowledge, responsibility, and engineering depth.
+            </p>
+          </div>
+
+          <div className="space-y-4">
+            {[
+              {
+                period: 'Sep 2026',
+                title: 'PharmaVision Research Publication & ISBM Presentation',
+                desc: 'Co-authored YOLOv8 defect detection research presented at ISBM 2026 Bangkok (Springer Nature partner), reporting 87.71% precision & 89.35% mAP@0.5.',
+                tag: 'Research',
+                tagBg: 'var(--coral)',
+                tagColor: '#fff',
+              },
+              {
+                period: 'Sep 2026',
+                title: 'Chaos2Commit Hackathon — 2nd Runner-Up',
+                desc: 'Awarded 2nd runner-up at CHARUSAT university hackathon building competitive solutions under intense time constraints.',
+                tag: 'Hackathon',
+                tagBg: 'var(--yellow)',
+                tagColor: '#000',
+              },
+              {
+                period: 'Jun – Oct 2026',
+                title: 'Full-Stack Developer Intern @ Dezai',
+                desc: 'Delivered faculty onboarding, role-based guards, Faculty Dashboard 2.0, and Enterprise Admin module with NestJS, Prisma, and PostgreSQL (14 commits in 13-member team).',
+                tag: 'Internship',
+                tagBg: 'var(--sky-blue)',
+                tagColor: '#000',
+              },
+              {
+                period: 'Jun – Sep 2026',
+                title: 'Contributed to A2A Firewall Governance Mesh',
+                desc: 'Engineered telemetry & observability module for zero-trust multi-agent security pipeline with OpenTelemetry, Jaeger, and async SQLAlchemy (serving 1,200 users).',
+                tag: 'Open Source / Team',
+                tagBg: 'var(--yellow)',
+                tagColor: '#000',
+              },
+              {
+                period: 'May – Jun 2026',
+                title: 'Backend Developer Intern @ Esparse Matrix Solutions',
+                desc: 'Architected Vidsnap AI reel platform as FastAPI modular monolith (8 domain modules), ARQ background queue, FFmpeg/Edge-TTS pipeline, and LiveKit watch rooms.',
+                tag: 'Internship',
+                tagBg: 'var(--sky-blue)',
+                tagColor: '#000',
+              },
+              {
+                period: 'Feb 2026',
+                title: 'Codeversity National Hackathon & AI Workshop @ IIT Gandhinagar',
+                desc: 'Competed nationally and attended intensive AI systems training on advanced architectures.',
+                tag: 'Competition',
+                tagBg: 'var(--coral)',
+                tagColor: '#fff',
+              },
+              {
+                period: 'Jan 2026',
+                title: 'NVIDIA Certified: Getting Started with AI on Jetson Nano',
+                desc: 'Official technical certification in edge computer vision inference and embedded model deployment.',
+                tag: 'Certification',
+                tagBg: 'var(--sky-blue)',
+                tagColor: '#000',
+              },
+              {
+                period: '2024 – Present',
+                title: 'B.Tech in AIML @ CHARUSAT University',
+                desc: 'Undergraduate engineering studies in Artificial Intelligence and Machine Learning with 7.8 CGPA.',
+                tag: 'Academics',
+                tagBg: 'var(--yellow)',
+                tagColor: '#000',
+              },
+              {
+                period: '2024',
+                title: 'Class XII (GSEB Higher Secondary)',
+                desc: 'Completed Higher Secondary schooling with 86.97% score.',
+                tag: 'Education',
+                tagBg: 'var(--background)',
+                tagColor: '#000',
+              },
+              {
+                period: '2022',
+                title: 'Class X (GSEB Secondary Certificate)',
+                desc: 'Graduated Secondary Schooling with 85.66% score.',
+                tag: 'Education',
+                tagBg: 'var(--background)',
+                tagColor: '#000',
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                className="brutal-card p-5 sm:p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4"
+              >
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-1.5">
+                    <span
+                      className="brutal-label"
+                      style={{ background: item.tagBg, color: item.tagColor }}
+                    >
+                      {item.tag}
+                    </span>
+                    <span className="font-mono text-xs font-bold opacity-60">{item.period}</span>
+                  </div>
+                  <h4 className="font-display text-base sm:text-lg font-bold mb-1">
+                    {item.title}
+                  </h4>
+                  <p className="font-body text-xs sm:text-sm opacity-80 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ─── NEXT ACTIONS ─── */}
+        <section className="scroll-reveal pt-8 border-t-3 border-[var(--foreground)]" style={{ borderTop: '3px solid #000' }}>
+          <div className="max-w-2xl mx-auto text-center">
+            <h3 className="font-display text-2xl sm:text-3xl font-black mb-4">
+              Explore What I Build
+            </h3>
+            <p className="font-body text-sm sm:text-base opacity-80 mb-6">
+              Now that you know the story, explore the engineering systems and open-source projects
+              I have delivered.
+            </p>
+            <div className="flex flex-wrap justify-center gap-3">
+              <Link
+                to="/projects"
+                className="brutal-btn px-6 py-3 bg-[var(--coral)] text-white font-display text-sm font-bold uppercase tracking-wider"
+                style={{ borderRadius: 0 }}
+              >
+                Browse Projects →
+              </Link>
+              <Link
+                to="/contact"
+                className="brutal-btn px-6 py-3 bg-[var(--yellow)] font-display text-sm font-bold uppercase tracking-wider"
+                style={{ borderRadius: 0 }}
+              >
+                Say Hello
+              </Link>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  );
 };
